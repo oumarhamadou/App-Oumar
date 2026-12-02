@@ -142,3 +142,10 @@ export const ruConfig: PromoConfig = {
   },
   audio: "audio/ru/mix.wav",
 };
+
+/** Same Russian cut, soundtrack without the voice-over. */
+export const ruNoVoiceConfig: PromoConfig = {
+  ...ruConfig,
+  id: "PromoRUNoVoice",
+  audio: "audio/ru/mix-novo.wav",
+};

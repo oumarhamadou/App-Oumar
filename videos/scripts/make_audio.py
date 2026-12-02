@@ -2,7 +2,7 @@
 effects timed to the animation, and (for the Russian cut) the voice-over with
 the music ducked underneath it.
 
-Usage:  python scripts/make_audio.py fr|ru
+Usage:  python scripts/make_audio.py [fr] [ru] [ru-novo]   (ru-novo = Russian cut without voice-over)
 Needs:  numpy, scipy, pyloudnorm, and ffmpeg on PATH.
 
 Cue times mirror the frame numbers in src/config.ts (30 fps): keep both in sync.
@@ -293,7 +293,7 @@ def build_fr():
     finish(mix, dur, ROOT / "public/audio/fr/mix.wav")
 
 
-def build_ru():
+def build_ru(with_voice=True):
     dur = 550 / 30
     drop = f2s(42)
     mus = music(dur, drop, f2s(532), breaks=[(f2s(70), f2s(106))], drums=0.8)
@@ -301,10 +301,11 @@ def build_ru():
     sfx.add(glitch(0.6), f2s(9), 0.8, -0.2)
     sfx.add(glitch(0.3), f2s(33), 0.7, 0.3)
     sfx.add(whoosh(0.5), f2s(53) - 0.3, 0.8)
-    sfx.add(riser(f2s(106 - 70)), f2s(70), 0.45)
+    # Riser and crashes are softer when they sit under the voice-over.
+    sfx.add(riser(f2s(106 - 70)), f2s(70), 0.45 if with_voice else 0.8)
     sfx.add(impact(), f2s(106), 0.85)
     sfx.add(whoosh(0.4, rising=False), f2s(212) - 0.15, 0.6)
-    sfx.add(crash(), f2s(212), 0.6)
+    sfx.add(crash(), f2s(212), 0.6 if with_voice else 0.9)
     pops = [note(n) * 2 for n in ("C5", "E5", "G5", "A5", "C6", "E6")]
     chip_at = [71, 81, 95, 113, 129, 149]
     pans = [0.0, 0.6, 0.65, 0.0, -0.65, -0.6]
@@ -313,9 +314,13 @@ def build_ru():
     sfx.add(whoosh(0.55, rising=True), f2s(388) - 0.2, 0.6)
     sfx.add(glitch(0.5), f2s(394), 0.6)
     sfx.add(impact(), f2s(417), 0.7)
-    sfx.add(crash(), f2s(417), 0.55)
+    sfx.add(crash(), f2s(417), 0.55 if with_voice else 0.8)
     # Final chord ring-out on the end card.
     sfx.add(pad([note(n) for n in ("F3", "A3", "C4", "E4", "G4")], 1.4, attack=0.4, release=1.0), f2s(505), 0.35)
+
+    if not with_voice:
+        finish(mus.buf * 0.6 + sfx.buf, dur, ROOT / "public/audio/ru/mix-novo.wav", fade=0.8)
+        return
 
     # Voice-over (Piper TTS, ru_RU-denis-medium), placed on the frames used in src/config.ts.
     voice = Bus(dur)
@@ -330,8 +335,10 @@ def build_ru():
 
 
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["fr", "ru"]
+    which = sys.argv[1:] or ["fr", "ru", "ru-novo"]
     if "fr" in which:
         build_fr()
     if "ru" in which:
         build_ru()
+    if "ru-novo" in which:
+        build_ru(with_voice=False)

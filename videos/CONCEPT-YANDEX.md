@@ -2,6 +2,8 @@
 
 Vidéo : [`renders/promo-ru-yandex.mp4`](./renders/promo-ru-yandex.mp4) · 18,3 s · 1920×1080 · 30 i/s · voix off russe
 
+Variante sans voix off (musique et bruitages seuls) : [`renders/promo-ru-yandex-sans-voix.mp4`](./renders/promo-ru-yandex-sans-voix.mp4)
+
 ## L'idée
 
 On garde la grammaire visuelle de la vidéo de référence (titre qui se décode, barres en dégradé qui se referment en anneau, révélation liquide vers un univers clair, grille « workflow », orbite d'outils) et on l'applique à l'écosystème de travail **Яндекс 360**. Le message tient en une phrase : *tous vos outils de travail Yandex sont connectés, au même endroit*.

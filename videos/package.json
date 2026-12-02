@@ -32,7 +32,8 @@
     "lint": "eslint src && tsc",
     "render:fr": "remotion render PromoFR renders/promo-fr.mp4 --crf=18 --audio-codec=aac --audio-bitrate=192k",
     "render:ru": "remotion render PromoRU renders/promo-ru-yandex.mp4 --crf=18 --audio-codec=aac --audio-bitrate=192k",
-    "audio": "python scripts/make_audio.py fr ru"
+    "audio": "python scripts/make_audio.py fr ru ru-novo",
+    "render:ru-novo": "remotion render PromoRUNoVoice renders/promo-ru-yandex-sans-voix.mp4 --crf=18 --audio-codec=aac --audio-bitrate=192k"
   },
   "allowScripts": {
     "esbuild": false

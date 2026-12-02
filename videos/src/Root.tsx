@@ -1,6 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
-import { FPS, frConfig, ruConfig, type PromoConfig } from "./config";
+import { FPS, frConfig, ruConfig, ruNoVoiceConfig, type PromoConfig } from "./config";
 import { Promo } from "./Promo";
 
 const PromoComposition: React.FC<{ config: PromoConfig }> = ({ config }) => (
@@ -20,6 +20,7 @@ export const RemotionRoot: React.FC = () => {
     <>
       <PromoComposition config={frConfig} />
       <PromoComposition config={ruConfig} />
+      <PromoComposition config={ruNoVoiceConfig} />
     </>
   );
 };
