@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+
+# Footage and per-frame cut-outs (regenerate with scripts/prepare_assets.py)
+public/source.mp4
+public/cutout/
